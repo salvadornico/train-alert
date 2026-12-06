@@ -23,7 +23,7 @@ END_TIME = (8, 0)      # (Hour, Minute) 24h format
 # Logic Settings
 # How often to check the status (in minutes)
 CHECK_INTERVAL_MINS = 5
-TEST_MODE = True
+TEST_MODE = os.environ.get("TEST_MODE", "false").lower() in ("1", "true", "yes")
 
 # Route Details
 # We plan direct trips from 'Goes' to 'Rotterdam Centraal'
