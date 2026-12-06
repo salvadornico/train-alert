@@ -1,0 +1,14 @@
+[Unit]
+Description=Train Cancellation Alert Monitor
+After=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/train-alert
+ExecStart=/usr/bin/python3 /opt/train-alert/monitor.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

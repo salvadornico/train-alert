@@ -1,0 +1,6 @@
+.env
+__pycache__/
+*.pyc
+# runtime state written by monitor.py
+plans.json
+alerts.json
