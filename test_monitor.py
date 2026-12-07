@@ -30,5 +30,6 @@ with m.patch.object(monitor.datetime,"datetime",FakeDT), m.patch.object(monitor.
     except SystemExit: pass
 for s in sent: print(s)
 assert [t for _, t, _ in sent] == ["Train Plan: Goes", "Train Cancellation", "Train Plan: Goes"], sent
+assert sent[0][0] == "07 06:00" and sent[2][0] == "08 06:00", sent  # report at REPORT_TIME, not window start
 assert "2235" not in sent[0][2] and "2240" not in sent[0][2] and "IC 2218" in sent[0][2]
 print("OK")

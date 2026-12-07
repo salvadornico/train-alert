@@ -4,7 +4,7 @@ import time
 import datetime
 import os
 from config import (
-    NTFY_TOPIC, START_TIME, END_TIME, CHECK_INTERVAL_MINS,
+    NTFY_TOPIC, REPORT_TIME, START_TIME, END_TIME, CHECK_INTERVAL_MINS,
     DEPARTURE_STATION, DESTINATION_STATION, NS_API_URL,
     NS_API_KEY, DEPARTURE_STATION_CODE, DESTINATION_STATION_CODE, TEST_MODE
 )
@@ -62,7 +62,7 @@ def main():
         current_time = (now.hour, now.minute)
 
         # Check if we are in the active window
-        if START_TIME <= current_time <= END_TIME:
+        if REPORT_TIME <= current_time <= END_TIME:
             trips = fetch_trips(now)
 
             # Keep direct trains that leave within the window

@@ -16,7 +16,9 @@ if os.path.exists(_env):
 NTFY_TOPIC = os.environ.get("NTFY_TOPIC", "")
 
 # Schedule Settings
-# The window during which the script is active (e.g., 06:30 to 08:00)
+# Morning report is sent at REPORT_TIME; cancellations are monitored from then until END_TIME
+REPORT_TIME = (6, 0)  # (Hour, Minute) 24h format
+# Departure window of the trains to watch (e.g., 06:30 to 08:00)
 START_TIME = (6, 30)  # (Hour, Minute) 24h format
 END_TIME = (8, 0)      # (Hour, Minute) 24h format
 
